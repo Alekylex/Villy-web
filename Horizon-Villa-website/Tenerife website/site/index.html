@@ -65,7 +65,7 @@
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css?v=106">
+  <link rel="stylesheet" href="css/styles.css?v=114">
   <link rel="stylesheet" href="css/effects.css?v=60">
   <script>
     document.documentElement.classList.add("fx");
@@ -188,7 +188,7 @@
     </div>
     <div class="cover-content">
       <h1 id="hero-title" class="cover-title">Horizont Villa<br><em>La Tejita</em></h1>
-      <a class="cover-book" href="#booking" data-i18n="cover.book">Book</a>
+      <a class="cover-book" href="#booking" data-i18n="cover.book">Availability</a>
     </div>
     <a class="cover-scroll" href="#main" data-cover-scroll>
       <span class="cover-scroll-track" aria-hidden="true"><span></span></span>
@@ -213,7 +213,7 @@
       <div class="header-end">
         <div class="header-meta">
           <div class="meta-block meta-right">
-            <a class="meta-phone" href="tel:+34600000000" data-config-phone>+34 600 000 000</a>
+            <a class="meta-phone" href="tel:+34600000000" data-config-phone hidden>+34 600 000 000</a>
             <span class="meta-soft" data-i18n="meta.hours">Replies daily, 9:00 – 21:00</span>
           </div>
         </div>
@@ -484,133 +484,8 @@
       <!-- ================= BOOKING ================= -->
       <section class="section booking" id="booking" aria-labelledby="booking-title">
         <div class="section-head">
-          <h2 id="booking-title" data-i18n="book.title">Plan your stay, book direct</h2>
-          <p class="lead" data-i18n="book.lead">Pick your arrival and departure date on the calendar below. You'll see the price right away, then send us a booking request. We confirm personally within 24 hours, and booking direct means no platform fees.</p>
-        </div>
-
-        <!-- Laid out like hebergement-charlevoix.com: rates and the request form on the left,
-             the "Book now" column with two months, guests and price on the right -->
-        <div class="booking-layout">
-          <div class="booking-main">
-
-            <!-- Rates: seasons down the side, number of nights across the top -->
-            <div class="rates" data-i18n-attr="aria-label:rates.label" aria-label="Rates">
-              <div class="rates-text">
-                <h3 data-i18n="rates.title">Rates</h3>
-                <p class="rates-note"></p>
-              </div>
-              <table class="rates-table rates-facts">
-                <thead><tr><th scope="col" data-i18n="rates.colNight">Per night</th><th scope="col" data-i18n="rates.colMin">Minimum stay</th></tr></thead>
-                <tbody><tr><td class="rates-price" data-rate="night"></td><td data-rate="min"></td></tr></tbody>
-              </table>
-            </div>
-
-            <!-- Request form: "Your stay from … to …" -->
-            <div class="booking-panel" id="booking-form">
-              <h3 id="summary-title" data-i18n="form.stayTitle">Your stay</h3>
-              <dl class="stay-dates">
-                <div><dt data-i18n="book.arrival">Arrival</dt><dd data-out="checkin">—</dd></div>
-                <div><dt data-i18n="book.departure">Departure</dt><dd data-out="checkout">—</dd></div>
-                <div><dt data-i18n="cal.stay">Stay</dt><dd data-out="stay">—</dd></div>
-              </dl>
-
-              <form class="booking-form" id="booking-request" aria-labelledby="summary-title" novalidate>
-                <fieldset class="form-part">
-                  <legend data-i18n="form.personal">Personal details</legend>
-                  <div class="form-grid">
-                    <div class="form-col">
-                      <div class="field">
-                        <label for="f-name" data-i18n="form.name">Full name</label>
-                        <input id="f-name" name="name" type="text" autocomplete="name" required>
-                        <p class="field-error" data-i18n="form.nameError" hidden>Please enter your name.</p>
-                      </div>
-                      <div class="field">
-                        <label for="f-email" data-i18n="form.email">Email</label>
-                        <input id="f-email" name="email" type="email" autocomplete="email" required>
-                        <p class="field-error" data-i18n="form.emailError" hidden>Please enter a valid email address.</p>
-                      </div>
-                      <div class="field">
-                        <label for="f-phone" data-i18n-html="form.phone">Phone <span class="opt">(optional)</span></label>
-                        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-                      </div>
-                    </div>
-                    <div class="form-col">
-                      <div class="field">
-                        <label for="f-msg" data-i18n-html="form.message">Message <span class="opt">(optional)</span></label>
-                        <textarea id="f-msg" name="message" rows="4" data-i18n-attr="placeholder:form.messagePlaceholder" placeholder="Expected arrival time (check-in 17:00–22:00), questions, requests…"></textarea>
-                      </div>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <div class="field consent-field">
-                  <label class="check consent">
-                    <input type="checkbox" name="consent" value="yes" id="f-consent" required>
-                    <span data-i18n-html="form.consent">I have read the <a href="legal.html#terms" target="_blank">booking terms</a> and the <a href="legal.html#privacy" target="_blank">privacy policy</a> and agree to them.</span>
-                  </label>
-                  <p class="field-error" data-i18n="form.consentError" hidden>Please confirm that you agree to the booking terms and privacy policy.</p>
-                </div>
-
-                <p class="form-error" role="alert" hidden></p>
-                <button class="btn btn-primary" type="submit"><span data-i18n="form.submit">Send booking request</span><svg class="icon btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </form>
-
-              <div class="form-success" hidden tabindex="-1">
-                <span class="success-icon"><svg class="icon"><use href="#i-check"/></svg></span>
-                <h4 data-i18n="form.successTitle">Request sent, thank you!</h4>
-                <p data-i18n="form.successText">We'll reply within 24 hours to confirm your stay at Horizont Villa.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- "Book now" pad -->
-          <aside class="book-pad" data-i18n-attr="aria-label:pad.title" aria-label="Book now">
-
-            <div class="calendar-wrap">
-              <div class="year-nav">
-                <button class="icon-btn" data-cal="prev" data-i18n-attr="aria-label:cal.earlier" aria-label="Earlier months"><svg class="icon"><use href="#i-left"/></svg></button>
-                <span class="year-label" aria-live="polite"></span>
-                <button class="icon-btn" data-cal="next" data-i18n-attr="aria-label:cal.later" aria-label="Later months"><svg class="icon"><use href="#i-right"/></svg></button>
-              </div>
-              <div class="calendar" id="calendar"></div>
-              <p class="cal-hint" aria-live="polite"></p>
-              <p class="cal-updated" hidden></p>
-            </div>
-
-            <div class="pad-guests">
-              <div class="field">
-                <label for="f-adults" data-i18n="form.adults">Adults</label>
-                <select id="f-adults" name="adults" form="booking-request"></select>
-              </div>
-              <div class="field">
-                <label for="f-children" data-i18n="form.children">Children</label>
-                <select id="f-children" name="children" form="booking-request"></select>
-              </div>
-            </div>
-            <p class="field-help" data-i18n="form.maxGuests">Maximum 6 guests in total, children included.</p>
-            <div class="field" data-children-ages hidden>
-              <label for="f-ages" data-i18n="form.ages">Children's ages</label>
-              <input id="f-ages" name="childrenAges" type="text" inputmode="numeric" form="booking-request" data-i18n-attr="placeholder:form.agesPlaceholder" placeholder="e.g. 2, 7, 12">
-              <p class="field-help" data-i18n="form.adultRate">Guests aged 18 and over are charged as adults.</p>
-            </div>
-
-            <div class="price-box" data-out="price"></div>
-
-            <div class="pad-actions">
-              <button class="btn btn-primary btn-block cal-confirm" type="button" data-cal-confirm disabled><span data-i18n="pad.book">Book</span></button>
-              <button class="btn btn-ghost btn-block" type="button" data-pad-info><span data-i18n="pad.info">Ask a question</span></button>
-            </div>
-
-            <div class="legend">
-              <h4 data-i18n="pad.legend">Legend</h4>
-              <ul>
-                <li><i class="lg lg-booked"></i><span data-i18n="pad.unavailable">Unavailable</span></li>
-                <li><i class="lg lg-free"></i><span data-i18n="cal.available">Available</span></li>
-                <li><i class="lg lg-turnover"></i><span data-i18n="pad.arrDep">Arrival / departure</span></li>
-                <li><i class="lg lg-selected"></i><span data-i18n="cal.yourStay">Your stay</span></li>
-              </ul>
-            </div>
-          </aside>
+          <h2 id="booking-title" data-i18n="book.title">Availability</h2>
+          <p class="lead" data-i18n="book.note">Bookings are made by email.</p>
         </div>
       </section>
 
@@ -734,7 +609,6 @@
           <a href="legal.html#legal" data-i18n="footer.legalNotice">Legal notice</a>
           <a href="legal.html#privacy" data-i18n="footer.privacy">Privacy</a>
           <a href="legal.html#cookies" data-i18n="footer.cookies">Cookies</a>
-          <a href="legal.html#terms" data-i18n="footer.terms">Booking terms</a>
         </nav>
       </div>
     </footer>
@@ -747,10 +621,9 @@
         <div class="finale-content">
           <h2 id="finale-title" class="finale-title" data-i18n="footer.title">Your sunset is waiting</h2>
           <div class="finale-below">
-            <p class="finale-text" data-i18n="footer.text">Questions before you book? Write or call us. We're happy to help.</p>
             <div class="contact-links">
-              <a class="contact-pill" data-config-email href="mailto:info@horizonvilla-latejita.com"><svg class="icon"><use href="#i-mail"/></svg><span>info@horizonvilla-latejita.com</span></a>
-              <a class="contact-pill" data-config-phone href="tel:+34600000000"><svg class="icon"><use href="#i-phone"/></svg><span>+34 600 000 000</span></a>
+              <a class="contact-pill contact-mail" data-config-email href="mailto:info@horizonvilla-latejita.com"><svg class="icon"><use href="#i-mail"/></svg><span>info@horizonvilla-latejita.com</span></a>
+              <a class="contact-pill" data-config-phone hidden href="tel:+34600000000"><svg class="icon"><use href="#i-phone"/></svg><span>+34 600 000 000</span></a>
             </div>
           </div>
         </div>
@@ -758,16 +631,15 @@
     </div>
   </section>
 
-  <a class="float-cta" href="#booking" data-i18n-attr="aria-label:float.label" aria-label="Book your stay">
+  <a class="float-cta" href="#booking" data-i18n-attr="aria-label:float.label" aria-label="Check availability">
     <span class="float-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-    <span class="float-cta-text"><span data-i18n="float.title">Book your stay</span><small data-float-price></small></span>
+    <span class="float-cta-text"><span data-i18n="float.title">Check availability</span><small data-float-price></small></span>
   </a>
 
-  <script src="js/config.js?v=54"></script>
-  <script src="js/booked.js?v=1"></script>
-  <script src="js/i18n.js?v=70"></script>
+  <script src="js/config.js?v=55"></script>
+  <script src="js/i18n.js?v=73"></script>
   <script src="js/trips.js?v=55"></script>
-  <script src="js/main.js?v=61"></script>
+  <script src="js/main.js?v=65"></script>
   <script src="js/effects.js?v=59"></script>
 </body>
 </html>

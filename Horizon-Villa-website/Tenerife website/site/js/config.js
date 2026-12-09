@@ -7,7 +7,7 @@
 window.VILLA_CONFIG = {
 
   /* ---- Contact ---------------------------------------------------------- */
-  email: "",                                      // TODO real email (until then the page shows an example address)
+  email: "info@horizonvilla-latejita.com",          // TODO SAMPLE address, does not exist yet: replace with the real one once the mailbox is set up
   phone: "",                                      // TODO real phone (until then the page shows an example number)
   whatsapp: "",                                   // WhatsApp button removed from the page
 
@@ -26,11 +26,6 @@ window.VILLA_CONFIG = {
      can never show visitors a broken link. */
   sisterUrl: "../../../Seaside-Villa-website/site/index.html",   // TODO real domain
 
-  /* Booking requests are sent here. Create a free form at https://formspree.io,
-     paste its endpoint below (e.g. "https://formspree.io/f/abcdwxyz").
-     While empty, the form opens the guest's email app with everything filled in. */
-  formEndpoint: "",
-
   /* ---- Where the house is ------------------------------------------------
      Exact position, as "latitude,longitude". The map on the page drops its pin
      here, and the "Open in Google Maps" button leads to the same spot.
@@ -42,23 +37,18 @@ window.VILLA_CONFIG = {
   mapZoom: 18,                                    // 18 shows the individual house
 
   /* ---- Legal page (legal.html) -------------------------------------------
-     Shown on the legal notice, privacy policy and booking terms. Anything left
+     Shown on the legal notice and the privacy policy. Anything left
      empty appears on that page highlighted as "to be completed".
      Have the final texts checked by your gestor before going live. */
   legal: {
     villaName: "Horizont Villa La Tejita",
-    owner: "",                // TODO owner's full name (or company name)
-    nif: "",                  // TODO NIF / NIE
-    address: "",              // TODO owner's postal address
+    owner: "Jan Novák",                 // TODO SAMPLE: owner's full name (or company name)
+    nif: "Y1234567X",                   // TODO SAMPLE: NIF / NIE
+    address: "Vzorová 123, 110 00 Praha, Česká republika",   // TODO SAMPLE: owner's postal address
     licence: "VV-38-00895433",   // from the Booking.com listing (checked 25. 10. 2026)
     checkin: "17:00–22:00",
     checkout: "08:00–11:00",
-    depositPercent: "",       // TODO e.g. 30
-    balanceDays: "",          // TODO e.g. 30  (days before arrival)
-    freeCancelDays: "",       // TODO e.g. 30  (free cancellation until N days before arrival)
-    securityDeposit: "",      // TODO e.g. "300 €" or "none"
-    paymentMethods: "",       // TODO e.g. { en: "bank transfer", cs: "bankovní převod", es: "transferencia bancaria", de: "Banküberweisung" }
-    updated: "2026-10-20"     // date of the last change to the legal texts
+    updated: "2026-12-09"     // date of the last change to the legal texts
   },
 
   /* ---- Pricing (EUR) ---------------------------------------------------- */

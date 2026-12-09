@@ -39,6 +39,7 @@ site/images/sunset-sea.jpg   fotka úplně dole („Your sunset is waiting")
    originál: Downloads/pexels-ezgibircan-18631477.jpg
    POZOR: v metadatech souboru je jako autor zapsán „EMRE KARAHISAR", ne Ezgi Bircan.
    Nejspíš blízká osoba / vypůjčený fotoaparát, ale shodu nelze ověřit.
+   Rozhodnutí 9. 12. 2026: fotka na webu zůstává (licence Pexels, stažená přímo z Pexels).
 
 Výřezy těchto fotek používají i bubliny v domovním řádu (CSS, stejné soubory).
 

@@ -763,7 +763,7 @@ main section[id], footer[id] { scroll-margin-top: 96px; }
   border-radius: 9px;
   transition: background-color .15s, color .15s;
 }
-.day:hover:not([disabled]) { background: var(--shell-100); }
+button.day:hover:not([disabled]) { background: var(--shell-100); }
 .day[disabled] { cursor: not-allowed; }
 .day.is-past { color: #AFC0BF; }
 .day.is-booked {
@@ -1257,7 +1257,7 @@ main section[id], footer[id] { scroll-margin-top: 96px; }
 }
 .d-num { font-size: 14px; font-weight: 700; }
 .d-price { font-size: 10.5px; font-weight: 500; color: var(--ink-3); min-height: 1.1em; }
-.day:hover:not([disabled]) { background: var(--c-soft); border-color: var(--c-deep); }
+button.day:hover:not([disabled]) { background: var(--c-soft); border-color: var(--c-deep); }
 .day[disabled] { cursor: default; }
 
 /* past days and nights that can't start or continue the current pick */
@@ -1874,7 +1874,7 @@ main section[id], footer[id] { scroll-margin-top: 96px; }
 }
 .book-pad .d-num { font-size: 12.5px; font-weight: 500; }
 .book-pad .d-price { font-size: 9px; line-height: 1; }
-.book-pad .day:hover:not([disabled]) { background: var(--aqua-soft); border: 0; }
+.book-pad button.day:hover:not([disabled]) { background: var(--aqua-soft); border: 0; }
 .book-pad .day.is-past, .book-pad .day[disabled]:not(.is-start):not(.is-booked) { background: none; border: 0; color: #C4C4C4; opacity: 1; }
 .book-pad .day.is-booked, .book-pad .day.is-booked.b-start, .book-pad .day.is-booked.b-end, .book-pad .day.is-booked.b-start.b-end {
   background: #E2E2E2; border-radius: 0; color: var(--ink-3);
@@ -2420,3 +2420,45 @@ main section[id], footer[id] { scroll-margin-top: 96px; }
 /* no short hairlines under the headings */
 .hero-title::after, .section-head h2::after, .arch-head h2::after { content: none; display: none; }
 .hero-title { margin-bottom: 26px; }
+
+/* =========================================================
+   View-only calendar: there is no online booking. Guests see
+   the free dates and the rates, then write or call.
+   ========================================================= */
+.book-pad .day { cursor: default; }
+.contact-panel > p { color: var(--ink-2); max-width: 62ch; margin-bottom: 22px; }
+.contact-panel .contact-links { justify-content: flex-start; }
+.contact-panel .contact-pill { border: 1px solid var(--bk-line); border-radius: 0; background: #fff; }
+.contact-panel .contact-pill:hover { background: var(--bk-soft); }
+.contact-panel .contact-pill .icon { color: var(--c-deep); }
+
+/* Just the dates: the section holds only the heading and the calendar,
+   centred, two months side by side (one under the other on phones). */
+.booking .section-head { text-align: center; margin-inline: auto; }
+.booking-layout.cal-only { display: block; max-width: 980px; margin-inline: auto; }
+.cal-only .book-pad .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cal-only .book-pad .day { height: 44px; }
+.cal-only .book-pad .d-num { font-size: 15px; }
+.cal-only .book-pad .legend { display: flex; justify-content: center; padding: 6px 0 0; }
+.cal-only .book-pad .legend h4 { display: none; }
+.cal-only .book-pad .legend ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 0; padding: 0; }
+.cal-only .cal-updated { text-align: center; }
+@media (max-width: 760px) {
+  .cal-only .book-pad .calendar { grid-template-columns: 1fr; gap: 14px; }
+  .cal-only .book-pad .day { height: 40px; }
+}
+
+/* Finale: the e-mail as a large frosted-glass button in the middle of the screen
+   (text sized like lepshee.com, up to 70 px; the glass comes from .finale .contact-pill above,
+   the frame and icon grow with the text) */
+.finale .contact-links { justify-content: center; width: 100%; }
+.finale .contact-pill.contact-mail {
+  min-height: 0; padding: .32em .75em; gap: .4em; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 400; line-height: 1.1; white-space: nowrap;
+  font-size: clamp(14px, 1.8vw, 35px);
+}
+.finale .contact-pill.contact-mail .icon { width: .85em; height: .85em; flex: none; }
+/* keep the e-mail centred under the title and never wider than the screen */
+.finale-below { justify-self: stretch; width: 100%; min-width: 0; }
+.finale .contact-pill.contact-mail { max-width: calc(100vw - 32px); }
+.finale .contact-pill.contact-mail span { overflow: hidden; text-overflow: ellipsis; }

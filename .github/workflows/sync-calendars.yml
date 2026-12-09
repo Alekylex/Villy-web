@@ -9,9 +9,9 @@
 
 name: Sync calendars
 
-# Automatic runs are OFF: the villas are not linked to Booking.com for now and
-# booked dates are entered by hand in js/config.js. To switch it on again, put
-# the two lines below back under "on:".
+# Automatic runs are OFF: the websites currently show no availability calendar
+# (bookings are made by email). To switch it on again, put the two lines below
+# back under "on:".
 #   schedule:
 #     - cron: "17 */3 * * *"
 on:
