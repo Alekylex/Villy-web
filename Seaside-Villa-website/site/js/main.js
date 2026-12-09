@@ -492,6 +492,20 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* "Request dates": the buttons marked data-inquiry open the guest's  */
+  /* e-mail app with a ready-made enquiry in the page language.          */
+  /* ------------------------------------------------------------------ */
+  const inquiryHref = () => {
+    const villa = (CFG.legal && CFG.legal.villaName) || "";
+    return `mailto:${CFG.email || ""}?subject=${encodeURIComponent(t("inquiry.subject", { villa }))}&body=${encodeURIComponent(t("inquiry.body", { villa }))}`;
+  };
+  function initInquiry() {
+    const set = () => $$("[data-inquiry]").forEach((a) => { a.href = inquiryHref(); });
+    set();
+    I18N.onChange(set);
+  }
+
+  /* ------------------------------------------------------------------ */
   /* No calendar on the page (bookings are made by email): the floating  */
   /* button still shows the lowest nightly price.                        */
   /* ------------------------------------------------------------------ */
@@ -697,7 +711,7 @@
         <div class="trip-story">${c.story.map((p, i) => `<p>${p}</p>` + (i === 0 && trip.photo ? `<figure class="trip-photo"><img src="${img(trip.photo)}" alt="" loading="lazy"></figure>` : "")).join("")}</div>
         <section class="trip-block trip-know"><h4>${t("trip.didYouKnow")}</h4>${list(c.didYouKnow)}</section>
         <section class="trip-block trip-tips"><h4>${t("trip.tips")}</h4>${list(c.tips)}</section>
-        <a class="btn btn-primary trip-cta" href="#booking"><span>${t("trip.book")}</span><svg class="icon btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+        <a class="btn btn-primary trip-cta" href="${inquiryHref()}" data-inquiry><span>${t("trip.book")}</span><svg class="icon btn-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
       dlg.setAttribute("aria-label", trip.title);
     }
 
@@ -738,6 +752,7 @@
   initNav();
   initSlider();
   initBooking();
+  initInquiry();
   initArch();
   initRulesOrder();
   initRulesOrbit();
