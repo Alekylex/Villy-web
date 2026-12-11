@@ -230,7 +230,9 @@ window.I18N = (function () {
       "photo.sunset-roof": ["", "The sun setting behind the hills, seen from the house"],
       "photo.sunset-hills": ["", "Orange sky and the sun sinking over the hills"],
       "photo.sunset-coast": ["", "The sun setting behind the seafront buildings"],
-      "photo.sunset-plane": ["", "A plane crossing the evening sun near the coast"]
+      "photo.sunset-plane": ["", "A plane crossing the evening sun near the coast"],
+      "photo.sunset-montana-roja": ["", "Fiery orange sunset behind the headland under heavy clouds"],
+      "photo.sunset-sailboat": ["", "The sun sinking into the clouds over the Atlantic, with a sailboat on the horizon"]
     },
 
     /* ------------------------------------------------------------------ CS */
@@ -448,7 +450,9 @@ window.I18N = (function () {
       "photo.sunset-roof": ["", "Slunce zapadající za kopce, pohled z domu"],
       "photo.sunset-hills": ["", "Oranžová obloha a slunce klesající nad kopci"],
       "photo.sunset-coast": ["", "Slunce zapadající za domy na nábřeží"],
-      "photo.sunset-plane": ["", "Letadlo přelétající večerní slunce u pobřeží"]
+      "photo.sunset-plane": ["", "Letadlo přelétající večerní slunce u pobřeží"],
+      "photo.sunset-montana-roja": ["", "Ohnivě oranžový západ slunce za mysem pod těžkými mraky"],
+      "photo.sunset-sailboat": ["", "Slunce zapadající do mraků nad Atlantikem, na obzoru plachetnice"]
     },
 
     /* ------------------------------------------------------------------ ES */
@@ -666,7 +670,9 @@ window.I18N = (function () {
       "photo.sunset-roof": ["", "El sol poniéndose tras las colinas, visto desde la casa"],
       "photo.sunset-hills": ["", "Cielo naranja y el sol bajando sobre las colinas"],
       "photo.sunset-coast": ["", "El sol poniéndose tras los edificios del paseo marítimo"],
-      "photo.sunset-plane": ["", "Un avión cruzando el sol de la tarde junto a la costa"]
+      "photo.sunset-plane": ["", "Un avión cruzando el sol de la tarde junto a la costa"],
+      "photo.sunset-montana-roja": ["", "Atardecer naranja intenso tras el cabo bajo nubes densas"],
+      "photo.sunset-sailboat": ["", "El sol hundiéndose en las nubes sobre el Atlántico, con un velero en el horizonte"]
     },
 
     /* ------------------------------------------------------------------ DE */
@@ -984,7 +990,9 @@ window.I18N = (function () {
       "photo.sunset-roof": ["", "Die Sonne geht hinter den Hügeln unter, vom Haus aus gesehen"],
       "photo.sunset-hills": ["", "Orangefarbener Himmel und die Sonne, die über den Hügeln versinkt"],
       "photo.sunset-coast": ["", "Die Sonne geht hinter den Häusern an der Küste unter"],
-      "photo.sunset-plane": ["", "Ein Flugzeug kreuzt die Abendsonne nahe der Küste"]
+      "photo.sunset-plane": ["", "Ein Flugzeug kreuzt die Abendsonne nahe der Küste"],
+      "photo.sunset-montana-roja": ["", "Feuerroter Sonnenuntergang hinter der Landzunge unter dichten Wolken"],
+      "photo.sunset-sailboat": ["", "Die Sonne versinkt in den Wolken über dem Atlantik, am Horizont ein Segelboot"]
     }
   };
 

@@ -19,6 +19,7 @@
     "living-room", "lounge-terrace", "dining", "kitchen", "shower-room",              // ground floor
     "pool", "pool-night", "montana-roja", "beach-sunset-2",                            // pools & views
     "sunset-terrace", "sunset-roof", "sunset-hills", "sunset-coast", "sunset-plane",  // sunsets from the house and around
+    "sunset-montana-roja", "sunset-sailboat",                                          // orange sunsets over the bay
     "sunset-sky"                                                                       // the pink-and-violet sky closes the gallery
   ].map((name) => ({
     src: name + ".jpg",

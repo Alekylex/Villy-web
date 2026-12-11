@@ -243,7 +243,9 @@ window.I18N = (function () {
       "photo.stairs": ["", "Wooden stairs connecting the three floors"],
       "photo.garage": ["Garage", "Private garage with room for two cars"],
       "photo.utility": ["Utility room", "Laundry area with a washing machine next to the garage"],
-      "photo.beach-sunset": ["", "Fiery sunset over the dark volcanic sand of La Tejita beach"]
+      "photo.beach-sunset": ["", "Fiery sunset over the dark volcanic sand of La Tejita beach"],
+      "photo.beach-boats": ["", "Sailboats anchored off La Tejita beach in the late afternoon sun"],
+      "photo.beach-footprints": ["", "Footprints in the sand of La Tejita beach as the sun goes down"]
     },
 
     /* ------------------------------------------------------------------ CS */
@@ -474,7 +476,9 @@ window.I18N = (function () {
       "photo.stairs": ["", "Dřevěné schody spojující tři podlaží"],
       "photo.garage": ["Garáž", "Soukromá garáž s místem pro dvě auta"],
       "photo.utility": ["Technická místnost", "Prádelna s pračkou hned vedle garáže"],
-      "photo.beach-sunset": ["", "Ohnivý západ slunce nad tmavým sopečným pískem pláže La Tejita"]
+      "photo.beach-sunset": ["", "Ohnivý západ slunce nad tmavým sopečným pískem pláže La Tejita"],
+      "photo.beach-boats": ["", "Plachetnice zakotvené u pláže La Tejita v odpoledním slunci"],
+      "photo.beach-footprints": ["", "Stopy v písku pláže La Tejita při zapadajícím slunci"]
     },
 
     /* ------------------------------------------------------------------ ES */
@@ -705,7 +709,9 @@ window.I18N = (function () {
       "photo.stairs": ["", "Escaleras de madera que conectan las tres plantas"],
       "photo.garage": ["Garaje", "Garaje privado con espacio para dos coches"],
       "photo.utility": ["Cuarto de servicio", "Zona de lavandería con lavadora junto al garaje"],
-      "photo.beach-sunset": ["", "Atardecer encendido sobre la arena volcánica oscura de la playa de La Tejita"]
+      "photo.beach-sunset": ["", "Atardecer encendido sobre la arena volcánica oscura de la playa de La Tejita"],
+      "photo.beach-boats": ["", "Veleros fondeados frente a la playa de La Tejita bajo el sol de la tarde"],
+      "photo.beach-footprints": ["", "Huellas en la arena de la playa de La Tejita al caer el sol"]
     },
 
     /* ------------------------------------------------------------------ DE */
@@ -1035,7 +1041,9 @@ window.I18N = (function () {
       "photo.stairs": ["", "Holztreppe, die die drei Etagen verbindet"],
       "photo.garage": ["Garage", "Eigene Garage mit Platz für zwei Autos"],
       "photo.utility": ["Hauswirtschaftsraum", "Waschbereich mit Waschmaschine neben der Garage"],
-      "photo.beach-sunset": ["", "Feuriger Sonnenuntergang über dem dunklen Vulkansand des Strandes La Tejita"]
+      "photo.beach-sunset": ["", "Feuriger Sonnenuntergang über dem dunklen Vulkansand des Strandes La Tejita"],
+      "photo.beach-boats": ["", "Segelboote vor dem Strand La Tejita in der Nachmittagssonne"],
+      "photo.beach-footprints": ["", "Fußspuren im Sand des Strandes La Tejita bei sinkender Sonne"]
     }
   };
 

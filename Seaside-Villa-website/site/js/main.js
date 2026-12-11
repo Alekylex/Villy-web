@@ -22,7 +22,7 @@
     "bedroom-double", "bedroom-detail", "bedroom-twin",                                // upper floor
     "bathroom", "shower-room",
     "patio", "stairs", "garage", "utility",                                            // ground floor & garden
-    "beach-sunset"                                                                     // 250 m down the road
+    "beach-sunset", "beach-boats", "beach-footprints"                                  // La Tejita beach, 250 m down the road
   ].map((name) => ({
     src: name + ".jpg",
     get label() { return t("photo." + name)[0]; },
