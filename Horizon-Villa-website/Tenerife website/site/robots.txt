@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://horizonvilla-latejita.com/sitemap.xml
+Sitemap: https://villalatejita.com/sitemap.xml

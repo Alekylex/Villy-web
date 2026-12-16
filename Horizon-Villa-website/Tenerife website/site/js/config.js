@@ -7,7 +7,7 @@
 window.VILLA_CONFIG = {
 
   /* ---- Contact ---------------------------------------------------------- */
-  email: "info@horizonvilla-latejita.com",          // TODO SAMPLE address, does not exist yet: replace with the real one once the mailbox is set up
+  email: "info@villalatejita.com",          // shared mailbox for both villas; enquiries are addressed here
   phone: "",                                      // TODO real phone (until then the page shows an example number)
   whatsapp: "",                                   // WhatsApp button removed from the page
 
@@ -20,11 +20,11 @@ window.VILLA_CONFIG = {
      be clicked through while you work on them, straight from the Desktop folder.
 
      >>> BEFORE GOING LIVE, replace it with the real address, e.g.
-     >>>   sisterUrl: "https://seasidevilla-latejita.com",
+     >>>   sisterUrl: "seaside/",
      A path ending in .html is treated as a local working copy and the button is
      hidden automatically on a real (http/https) site, so a half-finished setting
      can never show visitors a broken link. */
-  sisterUrl: "../../../Seaside-Villa-website/site/index.html",   // TODO real domain
+  sisterUrl: "../../../Seaside-Villa-website/site/index.html",   // tools/priprav_web.py swaps this for the live address
 
   /* ---- Where the house is ------------------------------------------------
      Exact position, as "latitude,longitude". The map on the page drops its pin
@@ -37,18 +37,16 @@ window.VILLA_CONFIG = {
   mapZoom: 18,                                    // 18 shows the individual house
 
   /* ---- Legal page (legal.html) -------------------------------------------
-     Shown on the legal notice and the privacy policy. Anything left
+     Shown on the legal notice. Owner's name, NIF/NIE and licence are
+     deliberately not published. Anything left
      empty appears on that page highlighted as "to be completed".
      Have the final texts checked by your gestor before going live. */
   legal: {
     villaName: "Horizont Villa La Tejita",
-    owner: "Jan Novák",                 // TODO SAMPLE: owner's full name (or company name)
-    nif: "Y1234567X",                   // TODO SAMPLE: NIF / NIE
-    address: "Vzorová 123, 110 00 Praha, Česká republika",   // TODO SAMPLE: owner's postal address
-    licence: "VV-38-00895433",   // from the Booking.com listing (checked 25. 10. 2026)
+    address: "Calle El Cano 13, 38612 La Tejita, Granadilla de Abona, Tenerife, España",   // address of the villa (Booking.com lists it as Calle El Cano 13 P4)
     checkin: "17:00–22:00",
     checkout: "08:00–11:00",
-    updated: "2026-12-09"     // date of the last change to the legal texts
+    updated: "2026-12-16"     // date of the last change to the legal texts
   },
 
   /* ---- Pricing (EUR) ---------------------------------------------------- */

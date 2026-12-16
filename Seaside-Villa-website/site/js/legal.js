@@ -3,7 +3,7 @@
    in English · Čeština · Español · Deutsch. Rendered into legal.html.
 
    The texts are the same for both villas; everything that differs (the
-   owner's details, licence, times, deposit, cancellation…) comes from
+   villa's address, times, deposit, cancellation…) comes from
    VILLA_CONFIG.legal in js/config.js. Anything still empty there shows up
    on the page highlighted as "to be completed".
 
@@ -29,13 +29,8 @@
         { id: "legal", h: "Legal notice", html: `
 <p>This website is operated in accordance with Spanish Law 34/2002 on information society services (LSSI-CE).</p>
 <dl class="facts">
-  <dt>Owner and operator</dt><dd>{owner}</dd>
-  <dt>Tax ID (NIF/NIE)</dt><dd>{nif}</dd>
-  <dt>Address</dt><dd>{address}</dd>
+  <dt>Address of the villa</dt><dd>{address}</dd>
   <dt>Email</dt><dd>{email}</dd>
-  <dt>Phone</dt><dd>{phone}</dd>
-  <dt>Activity</dt><dd>Holiday rental of the property {villa}, La Tejita, Granadilla de Abona, Tenerife</dd>
-  <dt>Holiday rental licence</dt><dd>{licence} (Registro General Turístico de Canarias)</dd>
 </dl>
 <h3>Content and photos</h3>
 <p>The texts, design and photos of the property on this website belong to the owner and may not be copied without permission. Some landscape photos come from Pexels and Unsplash and are used under their free licences.</p>
@@ -46,8 +41,6 @@
 
         { id: "privacy", h: "Privacy policy", html: `
 <p>We take the protection of your personal data seriously and handle it in line with the EU General Data Protection Regulation (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
-<h3>Who is responsible</h3>
-<p>{owner}, {address}, {email}.</p>
 <h3>What we collect and why</h3>
 <ul>
   <li><strong>Enquiries:</strong> when you write or call us, we use your name, contact details and what you tell us (dates, number of guests, questions) to answer you and, if you book, to prepare and carry out your stay. Legal basis: steps prior to a contract and performance of the contract (Art. 6(1)(b) GDPR).</li>
@@ -56,16 +49,8 @@
   <li><strong>Website operation:</strong> our hosting provider briefly records technical data such as your IP address to deliver the website and keep it secure (legitimate interest, Art. 6(1)(f) GDPR).</li>
 </ul>
 <p>We do not use your data for advertising, do not sell it and do not make automated decisions or profiles.</p>
-<h3>Who receives your data</h3>
-<ul>
-  <li>our email and hosting providers, which process data only on our behalf;</li>
-  <li>the Spanish police and authorities (guest registration), our tax advisor and, where required, the tax office;</li>
-  <li>Google, only if you click "Show map" (see Cookies).</li>
-</ul>
-<h3>How long we keep it</h3>
-<p>Requests that do not lead to a booking are deleted after 12 months. Booking and registration data are kept as long as the law requires (guest registration 3 years, tax and accounting records up to 6 years) and then deleted.</p>
 <h3>Your rights</h3>
-<p>You can ask us for access to your data, correction, deletion, restriction of processing, data portability, and you can object to processing, by writing to {email}. You also have the right to complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) or the authority of your own country.</p>` },
+<p>You can ask us for access to your data, correction, deletion, restriction of processing, data portability, and you can object to processing, by writing to {email}. You also have the right to complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>This website does not use cookies for statistics, advertising or tracking, and loads no third-party trackers. That is why there is no cookie banner.</p>
@@ -84,13 +69,8 @@
         { id: "legal", h: "Právní upozornění", html: `
 <p>Tento web je provozován v souladu se španělským zákonem 34/2002 o službách informační společnosti (LSSI-CE).</p>
 <dl class="facts">
-  <dt>Vlastník a provozovatel</dt><dd>{owner}</dd>
-  <dt>Daňové číslo (NIF/NIE)</dt><dd>{nif}</dd>
-  <dt>Adresa</dt><dd>{address}</dd>
+  <dt>Adresa vily</dt><dd>{address}</dd>
   <dt>E-mail</dt><dd>{email}</dd>
-  <dt>Telefon</dt><dd>{phone}</dd>
-  <dt>Činnost</dt><dd>Prázdninový pronájem nemovitosti {villa}, La Tejita, Granadilla de Abona, Tenerife</dd>
-  <dt>Licence pro prázdninový pronájem</dt><dd>{licence} (Registro General Turístico de Canarias)</dd>
 </dl>
 <h3>Obsah a fotografie</h3>
 <p>Texty, design a fotografie nemovitosti na tomto webu patří vlastníkovi a bez svolení se nesmí kopírovat. Některé fotografie krajiny pochází z Pexels a Unsplash a jsou použity podle jejich bezplatných licencí.</p>
@@ -101,8 +81,6 @@
 
         { id: "privacy", h: "Ochrana osobních údajů", html: `
 <p>Ochranu vašich osobních údajů bereme vážně a zpracováváme je v souladu s obecným nařízením EU o ochraně osobních údajů (GDPR) a španělským zákonem 3/2018 (LOPDGDD).</p>
-<h3>Kdo je správce</h3>
-<p>{owner}, {address}, {email}.</p>
 <h3>Jaké údaje a proč</h3>
 <ul>
   <li><strong>Dotazy a poptávky:</strong> když nám napíšete nebo zavoláte, použijeme vaše jméno, kontakt a to, co nám sdělíte (termín, počet hostů, dotazy), abychom vám odpověděli a v případě rezervace připravili a zajistili váš pobyt. Právní základ: jednání před uzavřením smlouvy a plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR).</li>
@@ -111,16 +89,8 @@
   <li><strong>Provoz webu:</strong> náš poskytovatel hostingu krátkodobě zaznamenává technické údaje, například IP adresu, aby web doručil a zabezpečil (oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR).</li>
 </ul>
 <p>Vaše údaje nepoužíváme k reklamě, neprodáváme je a neprovádíme automatizované rozhodování ani profilování.</p>
-<h3>Komu údaje předáváme</h3>
-<ul>
-  <li>našim poskytovatelům e-mailu a hostingu, kteří je zpracovávají jen naším jménem;</li>
-  <li>španělské policii a úřadům (registrace hostů), našemu daňovému poradci a případně finančnímu úřadu;</li>
-  <li>společnosti Google, jen pokud kliknete na „Zobrazit mapu“ (viz Cookies).</li>
-</ul>
-<h3>Jak dlouho údaje uchováváme</h3>
-<p>Poptávky, ze kterých nevznikne rezervace, mažeme po 12 měsících. Údaje o rezervacích a registraci hostů uchováváme po dobu, kterou vyžaduje zákon (registrace hostů 3 roky, daňové a účetní doklady až 6 let), a poté je smažeme.</p>
 <h3>Vaše práva</h3>
-<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost a můžete vznést námitku proti zpracování; stačí napsat na {email}. Máte také právo podat stížnost u španělského úřadu pro ochranu osobních údajů (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) nebo u úřadu ve vaší zemi (v Česku ÚOOÚ).</p>` },
+<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost a můžete vznést námitku proti zpracování; stačí napsat na {email}. Máte také právo podat stížnost u španělského úřadu pro ochranu osobních údajů (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>Tento web nepoužívá cookies pro statistiky, reklamu ani sledování a nenačítá žádné sledovací nástroje třetích stran. Proto nemá cookie lištu.</p>
@@ -139,13 +109,8 @@
         { id: "legal", h: "Aviso legal", html: `
 <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se facilitan los siguientes datos:</p>
 <dl class="facts">
-  <dt>Titular</dt><dd>{owner}</dd>
-  <dt>NIF/NIE</dt><dd>{nif}</dd>
-  <dt>Domicilio</dt><dd>{address}</dd>
+  <dt>Dirección de la vivienda</dt><dd>{address}</dd>
   <dt>Correo electrónico</dt><dd>{email}</dd>
-  <dt>Teléfono</dt><dd>{phone}</dd>
-  <dt>Actividad</dt><dd>Alquiler vacacional de la vivienda {villa}, La Tejita, Granadilla de Abona, Tenerife</dd>
-  <dt>Número de registro de vivienda vacacional</dt><dd>{licence} (Registro General Turístico de Canarias)</dd>
 </dl>
 <h3>Contenidos y fotografías</h3>
 <p>Los textos, el diseño y las fotografías de la vivienda pertenecen al titular y no pueden copiarse sin autorización. Algunas fotografías de paisajes proceden de Pexels y Unsplash y se utilizan conforme a sus licencias gratuitas.</p>
@@ -156,8 +121,6 @@
 
         { id: "privacy", h: "Política de privacidad", html: `
 <p>Tratamos sus datos personales conforme al Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
-<h3>Responsable del tratamiento</h3>
-<p>{owner}, {address}, {email}.</p>
 <h3>Qué datos tratamos y para qué</h3>
 <ul>
   <li><strong>Consultas:</strong> cuando nos escribe o nos llama, usamos su nombre, sus datos de contacto y lo que nos indique (fechas, número de huéspedes, preguntas) para responderle y, si reserva, gestionar su estancia. Base jurídica: medidas precontractuales y ejecución del contrato (art. 6.1.b RGPD).</li>
@@ -166,14 +129,6 @@
   <li><strong>Funcionamiento de la web:</strong> nuestro proveedor de alojamiento registra brevemente datos técnicos, como la dirección IP, para servir la web y mantenerla segura (interés legítimo, art. 6.1.f RGPD).</li>
 </ul>
 <p>No utilizamos sus datos con fines publicitarios, no los vendemos y no tomamos decisiones automatizadas ni elaboramos perfiles.</p>
-<h3>Destinatarios</h3>
-<ul>
-  <li>nuestros proveedores de correo y de alojamiento web, que tratan los datos por cuenta nuestra;</li>
-  <li>las Fuerzas y Cuerpos de Seguridad y demás autoridades (registro de viajeros), nuestra asesoría fiscal y, cuando proceda, la Agencia Tributaria;</li>
-  <li>Google, solo si pulsa «Ver mapa» (véase Cookies).</li>
-</ul>
-<h3>Plazo de conservación</h3>
-<p>Las solicitudes que no terminan en reserva se suprimen a los 12 meses. Los datos de reservas y del registro de viajeros se conservan durante los plazos legales (registro de viajeros 3 años, documentación fiscal y contable hasta 6 años) y después se suprimen.</p>
 <h3>Sus derechos</h3>
 <p>Puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a {email}. También puede presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
 
@@ -194,13 +149,8 @@
         { id: "legal", h: "Impressum", html: `
 <p>Angaben gemäß dem spanischen Gesetz 34/2002 über Dienste der Informationsgesellschaft (LSSI-CE):</p>
 <dl class="facts">
-  <dt>Eigentümer und Betreiber</dt><dd>{owner}</dd>
-  <dt>Steuernummer (NIF/NIE)</dt><dd>{nif}</dd>
-  <dt>Anschrift</dt><dd>{address}</dd>
+  <dt>Anschrift der Unterkunft</dt><dd>{address}</dd>
   <dt>E-Mail</dt><dd>{email}</dd>
-  <dt>Telefon</dt><dd>{phone}</dd>
-  <dt>Tätigkeit</dt><dd>Ferienvermietung der Unterkunft {villa}, La Tejita, Granadilla de Abona, Teneriffa</dd>
-  <dt>Lizenz für Ferienvermietung</dt><dd>{licence} (Registro General Turístico de Canarias)</dd>
 </dl>
 <h3>Inhalte und Fotos</h3>
 <p>Texte, Gestaltung und Fotos der Unterkunft gehören dem Eigentümer und dürfen nicht ohne Erlaubnis kopiert werden. Einige Landschaftsfotos stammen von Pexels und Unsplash und werden gemäß deren kostenlosen Lizenzen verwendet.</p>
@@ -211,8 +161,6 @@
 
         { id: "privacy", h: "Datenschutzerklärung", html: `
 <p>Wir nehmen den Schutz Ihrer personenbezogenen Daten ernst und verarbeiten sie gemäß der Datenschutz-Grundverordnung (DSGVO) und dem spanischen Organgesetz 3/2018 (LOPDGDD).</p>
-<h3>Verantwortlicher</h3>
-<p>{owner}, {address}, {email}.</p>
 <h3>Welche Daten wir verarbeiten und wozu</h3>
 <ul>
   <li><strong>Anfragen:</strong> Wenn Sie uns schreiben oder anrufen, verwenden wir Ihren Namen, Ihre Kontaktdaten und Ihre Angaben (Reisedaten, Anzahl der Gäste, Fragen), um Ihnen zu antworten und bei einer Buchung Ihren Aufenthalt vorzubereiten und durchzuführen. Rechtsgrundlage: vorvertragliche Maßnahmen und Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).</li>
@@ -221,16 +169,8 @@
   <li><strong>Betrieb der Website:</strong> Unser Hosting-Anbieter speichert kurzzeitig technische Daten wie Ihre IP-Adresse, um die Website auszuliefern und abzusichern (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO).</li>
 </ul>
 <p>Wir nutzen Ihre Daten nicht für Werbung, verkaufen sie nicht und treffen keine automatisierten Entscheidungen oder Profile.</p>
-<h3>Empfänger</h3>
-<ul>
-  <li>unsere E-Mail- und Hosting-Anbieter, die Daten nur in unserem Auftrag verarbeiten;</li>
-  <li>die spanische Polizei und Behörden (Gästeregistrierung), unser Steuerberater und, soweit erforderlich, das Finanzamt;</li>
-  <li>Google, nur wenn Sie auf „Karte anzeigen“ klicken (siehe Cookies).</li>
-</ul>
-<h3>Speicherdauer</h3>
-<p>Anfragen, aus denen keine Buchung wird, löschen wir nach 12 Monaten. Buchungs- und Registrierungsdaten bewahren wir so lange auf, wie es das Gesetz verlangt (Gästeregistrierung 3 Jahre, Steuer- und Buchhaltungsunterlagen bis zu 6 Jahre), und löschen sie danach.</p>
 <h3>Ihre Rechte</h3>
-<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht auf Widerspruch; schreiben Sie uns einfach an {email}. Außerdem können Sie sich bei der spanischen Datenschutzbehörde (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) oder der Aufsichtsbehörde in Ihrem Land beschweren.</p>` },
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht auf Widerspruch; schreiben Sie uns einfach an {email}. Außerdem können Sie sich bei der spanischen Datenschutzbehörde (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) beschweren.</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>Diese Website verwendet keine Cookies für Statistik, Werbung oder Tracking und lädt keine Tracker von Drittanbietern. Deshalb gibt es kein Cookie-Banner.</p>
@@ -253,9 +193,9 @@
       de: " (nur wenn das Formular an einen solchen Dienst angebunden ist)"
     };
     return {
-      owner: v(L.owner), nif: v(L.nif), address: v(L.address),
+      address: v(L.address),
       email: L.email || CFG.email ? `<a href="mailto:${esc(L.email || CFG.email)}">${esc(L.email || CFG.email)}</a>` : todo,
-      phone: (L.phone || CFG.phone) ? esc(L.phone || CFG.phone) : "", licence: v(L.licence), villa: v(L.villaName),
+      phone: (L.phone || CFG.phone) ? esc(L.phone || CFG.phone) : "", villa: v(L.villaName),
       checkin: v(L.checkin), checkout: v(L.checkout),
       maxGuests: v(CFG.maxGuests), minNights: v(CFG.minNights),
       depositPercent: v(L.depositPercent), balanceDays: v(L.balanceDays),

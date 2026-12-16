@@ -2441,3 +2441,29 @@ button.day:hover:not([disabled]) { background: var(--c-soft); border-color: var(
 .finale-below { justify-self: stretch; width: 100%; min-width: 0; }
 .finale .contact-pill.contact-mail { max-width: calc(100vw - 32px); }
 .finale .contact-pill.contact-mail span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- "Request dates" window: guests, nights, message ---------- */
+html:has(dialog.ask[open]) { overflow: hidden; }
+.ask {
+  width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+  margin: auto; padding: clamp(24px, 5vw, 36px);
+  border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--radius-lg);
+  background: rgba(251, 253, 253, .92); color: var(--ink);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 40px 100px -30px rgba(8, 40, 40, .55);
+}
+.ask::backdrop { background: rgba(10, 30, 32, .5); }
+.ask[open] { animation: tripIn .35s var(--ease) backwards; }
+.ask-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.15; text-align: center; padding: 0 40px; }
+.ask-form { margin-top: 22px; display: grid; gap: 16px; }
+.ask .field label { font-size: 15px; color: var(--ink); }
+.ask .field input, .ask .field textarea { width: 100%; font: 500 16px/1.5 var(--font-body); color: var(--ink); }
+.ask .field textarea { min-height: 132px; }
+.ask .field [aria-invalid="true"] { border-color: var(--danger); }
+.ask .form-error:empty { display: none; }
+.ask .form-error a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }
+.ask-after:empty { display: none; }
+.ask-after p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); text-align: center; }
+.ask-options { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ask-options .btn { padding-inline: 10px; font-family: var(--font-body); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .ask[open] { animation: none; } }

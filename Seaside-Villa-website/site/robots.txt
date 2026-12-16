@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seasidevilla-latejita.com/sitemap.xml
+Sitemap: https://villalatejita.com/seaside/sitemap.xml
