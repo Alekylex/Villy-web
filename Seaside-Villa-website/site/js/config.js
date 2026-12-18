@@ -46,7 +46,7 @@ window.VILLA_CONFIG = {
     address: "Calle El Cano 13, 38612 La Tejita, Granadilla de Abona, Tenerife, España",   // address of the villa (Booking.com lists it as Calle El Cano 13 R2)
     checkin: "17:00–23:00",
     checkout: "04:00–11:00",
-    updated: "2026-12-16"     // date of the last change to the legal texts
+    updated: "2026-12-18"     // date of the last change to the legal texts
   },
 
   /* ---- Pricing (EUR) ---------------------------------------------------- */

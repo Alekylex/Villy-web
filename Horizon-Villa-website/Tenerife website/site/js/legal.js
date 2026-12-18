@@ -27,7 +27,6 @@
       toc: "On this page",
       sections: [
         { id: "legal", h: "Legal notice", html: `
-<p>This website is operated in accordance with Spanish Law 34/2002 on information society services (LSSI-CE).</p>
 <dl class="facts">
   <dt>Address of the villa</dt><dd>{address}</dd>
   <dt>Email</dt><dd>{email}</dd>
@@ -35,22 +34,10 @@
 <h3>Content and photos</h3>
 <p>The texts, design and photos of the property on this website belong to the owner and may not be copied without permission. Some landscape photos come from Pexels and Unsplash and are used under their free licences.</p>
 <h3>Liability</h3>
-<p>We keep the information on this website as accurate and up to date as we can, but prices and availability are only binding once we confirm your booking in writing. We are not responsible for the content of external websites we link to.</p>
-<h3>Complaints and applicable law</h3>
-<p>Official complaint forms (hojas de reclamaciones) are available at the property. This website and all bookings are governed by Spanish law; if you are a consumer, you keep the protection of the mandatory laws of your country of residence.</p>` },
+<p>We keep the information on this website as accurate and up to date as we can.</p>` },
 
         { id: "privacy", h: "Privacy policy", html: `
-<p>We take the protection of your personal data seriously and handle it in line with the EU General Data Protection Regulation (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
-<h3>What we collect and why</h3>
-<ul>
-  <li><strong>Enquiries:</strong> when you write or call us, we use your name, contact details and what you tell us (dates, number of guests, questions) to answer you and, if you book, to prepare and carry out your stay. Legal basis: steps prior to a contract and performance of the contract (Art. 6(1)(b) GDPR).</li>
-  <li><strong>Guest registration:</strong> on arrival Spanish law (Royal Decree 933/2021) requires us to record the identity details of every adult guest and pass them to the police through the SES.Hospedajes system. Legal basis: legal obligation (Art. 6(1)(c) GDPR).</li>
-  <li><strong>Accounting and tax:</strong> invoices and payment details, kept because the law requires it (Art. 6(1)(c) GDPR).</li>
-  <li><strong>Website operation:</strong> our hosting provider briefly records technical data such as your IP address to deliver the website and keep it secure (legitimate interest, Art. 6(1)(f) GDPR).</li>
-</ul>
-<p>We do not use your data for advertising, do not sell it and do not make automated decisions or profiles.</p>
-<h3>Your rights</h3>
-<p>You can ask us for access to your data, correction, deletion, restriction of processing, data portability, and you can object to processing, by writing to {email}. You also have the right to complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
+<p>We take the protection of your personal data seriously and handle it in line with the EU General Data Protection Regulation (GDPR).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>This website does not use cookies for statistics, advertising or tracking, and loads no third-party trackers. That is why there is no cookie banner.</p>
@@ -67,7 +54,6 @@
       toc: "Na této stránce",
       sections: [
         { id: "legal", h: "Právní upozornění", html: `
-<p>Tento web je provozován v souladu se španělským zákonem 34/2002 o službách informační společnosti (LSSI-CE).</p>
 <dl class="facts">
   <dt>Adresa vily</dt><dd>{address}</dd>
   <dt>E-mail</dt><dd>{email}</dd>
@@ -75,22 +61,10 @@
 <h3>Obsah a fotografie</h3>
 <p>Texty, design a fotografie nemovitosti na tomto webu patří vlastníkovi a bez svolení se nesmí kopírovat. Některé fotografie krajiny pochází z Pexels a Unsplash a jsou použity podle jejich bezplatných licencí.</p>
 <h3>Odpovědnost</h3>
-<p>Informace na webu udržujeme co nejpřesnější a aktuální, ceny a dostupnost jsou ale závazné až po našem písemném potvrzení rezervace. Za obsah cizích webů, na které odkazujeme, neodpovídáme.</p>
-<h3>Stížnosti a rozhodné právo</h3>
-<p>Úřední formuláře pro stížnosti (hojas de reclamaciones) jsou k dispozici v nemovitosti. Web i všechny rezervace se řídí španělským právem; jste-li spotřebitel, zůstává vám ochrana podle kogentních předpisů země vašeho bydliště.</p>` },
+<p>Informace na webu udržujeme co nejpřesnější a aktuální.</p>` },
 
         { id: "privacy", h: "Ochrana osobních údajů", html: `
-<p>Ochranu vašich osobních údajů bereme vážně a zpracováváme je v souladu s obecným nařízením EU o ochraně osobních údajů (GDPR) a španělským zákonem 3/2018 (LOPDGDD).</p>
-<h3>Jaké údaje a proč</h3>
-<ul>
-  <li><strong>Dotazy a poptávky:</strong> když nám napíšete nebo zavoláte, použijeme vaše jméno, kontakt a to, co nám sdělíte (termín, počet hostů, dotazy), abychom vám odpověděli a v případě rezervace připravili a zajistili váš pobyt. Právní základ: jednání před uzavřením smlouvy a plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR).</li>
-  <li><strong>Registrace hostů:</strong> při příjezdu nám španělský zákon (královský dekret 933/2021) ukládá zaznamenat totožnost každého dospělého hosta a předat ji policii přes systém SES.Hospedajes. Právní základ: právní povinnost (čl. 6 odst. 1 písm. c) GDPR).</li>
-  <li><strong>Účetnictví a daně:</strong> faktury a platby, které uchováváme ze zákona (čl. 6 odst. 1 písm. c) GDPR).</li>
-  <li><strong>Provoz webu:</strong> náš poskytovatel hostingu krátkodobě zaznamenává technické údaje, například IP adresu, aby web doručil a zabezpečil (oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR).</li>
-</ul>
-<p>Vaše údaje nepoužíváme k reklamě, neprodáváme je a neprovádíme automatizované rozhodování ani profilování.</p>
-<h3>Vaše práva</h3>
-<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost a můžete vznést námitku proti zpracování; stačí napsat na {email}. Máte také právo podat stížnost u španělského úřadu pro ochranu osobních údajů (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
+<p>Ochranu vašich osobních údajů bereme vážně a zpracováváme je v souladu s obecným nařízením EU o ochraně osobních údajů (GDPR).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>Tento web nepoužívá cookies pro statistiky, reklamu ani sledování a nenačítá žádné sledovací nástroje třetích stran. Proto nemá cookie lištu.</p>
@@ -107,7 +81,6 @@
       toc: "En esta página",
       sections: [
         { id: "legal", h: "Aviso legal", html: `
-<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se facilitan los siguientes datos:</p>
 <dl class="facts">
   <dt>Dirección de la vivienda</dt><dd>{address}</dd>
   <dt>Correo electrónico</dt><dd>{email}</dd>
@@ -115,22 +88,10 @@
 <h3>Contenidos y fotografías</h3>
 <p>Los textos, el diseño y las fotografías de la vivienda pertenecen al titular y no pueden copiarse sin autorización. Algunas fotografías de paisajes proceden de Pexels y Unsplash y se utilizan conforme a sus licencias gratuitas.</p>
 <h3>Responsabilidad</h3>
-<p>Mantenemos la información de esta web tan exacta y actualizada como podemos, pero los precios y la disponibilidad solo son vinculantes tras nuestra confirmación por escrito. No respondemos del contenido de las webs externas enlazadas.</p>
-<h3>Reclamaciones y legislación aplicable</h3>
-<p>La vivienda dispone de hojas de reclamaciones oficiales a disposición de los clientes. Esta web y todas las reservas se rigen por la legislación española; si es usted consumidor, conserva la protección de las normas imperativas de su país de residencia.</p>` },
+<p>Mantenemos la información de esta web tan exacta y actualizada como podemos.</p>` },
 
         { id: "privacy", h: "Política de privacidad", html: `
-<p>Tratamos sus datos personales conforme al Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
-<h3>Qué datos tratamos y para qué</h3>
-<ul>
-  <li><strong>Consultas:</strong> cuando nos escribe o nos llama, usamos su nombre, sus datos de contacto y lo que nos indique (fechas, número de huéspedes, preguntas) para responderle y, si reserva, gestionar su estancia. Base jurídica: medidas precontractuales y ejecución del contrato (art. 6.1.b RGPD).</li>
-  <li><strong>Registro de viajeros:</strong> a la llegada, el Real Decreto 933/2021 nos obliga a registrar los datos de identidad de cada huésped adulto y comunicarlos a las autoridades a través de SES.Hospedajes. Base jurídica: obligación legal (art. 6.1.c RGPD).</li>
-  <li><strong>Contabilidad y fiscalidad:</strong> facturas y pagos que la ley nos obliga a conservar (art. 6.1.c RGPD).</li>
-  <li><strong>Funcionamiento de la web:</strong> nuestro proveedor de alojamiento registra brevemente datos técnicos, como la dirección IP, para servir la web y mantenerla segura (interés legítimo, art. 6.1.f RGPD).</li>
-</ul>
-<p>No utilizamos sus datos con fines publicitarios, no los vendemos y no tomamos decisiones automatizadas ni elaboramos perfiles.</p>
-<h3>Sus derechos</h3>
-<p>Puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a {email}. También puede presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>).</p>` },
+<p>Nos tomamos en serio la protección de sus datos personales y los tratamos conforme al Reglamento General de Protección de Datos de la UE (RGPD).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>Esta web no utiliza cookies de análisis, publicidad ni seguimiento, y no carga rastreadores de terceros. Por eso no muestra un aviso de cookies.</p>
@@ -147,7 +108,6 @@
       toc: "Auf dieser Seite",
       sections: [
         { id: "legal", h: "Impressum", html: `
-<p>Angaben gemäß dem spanischen Gesetz 34/2002 über Dienste der Informationsgesellschaft (LSSI-CE):</p>
 <dl class="facts">
   <dt>Anschrift der Unterkunft</dt><dd>{address}</dd>
   <dt>E-Mail</dt><dd>{email}</dd>
@@ -155,22 +115,10 @@
 <h3>Inhalte und Fotos</h3>
 <p>Texte, Gestaltung und Fotos der Unterkunft gehören dem Eigentümer und dürfen nicht ohne Erlaubnis kopiert werden. Einige Landschaftsfotos stammen von Pexels und Unsplash und werden gemäß deren kostenlosen Lizenzen verwendet.</p>
 <h3>Haftung</h3>
-<p>Wir halten die Angaben auf dieser Website so genau und aktuell wie möglich; Preise und Verfügbarkeit sind jedoch erst mit unserer schriftlichen Buchungsbestätigung verbindlich. Für die Inhalte verlinkter externer Websites übernehmen wir keine Haftung.</p>
-<h3>Beschwerden und anwendbares Recht</h3>
-<p>Offizielle Beschwerdeformulare (hojas de reclamaciones) liegen in der Unterkunft aus. Für diese Website und alle Buchungen gilt spanisches Recht; als Verbraucher behalten Sie den Schutz der zwingenden Vorschriften Ihres Wohnsitzlandes.</p>` },
+<p>Wir halten die Angaben auf dieser Website so genau und aktuell wie möglich.</p>` },
 
         { id: "privacy", h: "Datenschutzerklärung", html: `
-<p>Wir nehmen den Schutz Ihrer personenbezogenen Daten ernst und verarbeiten sie gemäß der Datenschutz-Grundverordnung (DSGVO) und dem spanischen Organgesetz 3/2018 (LOPDGDD).</p>
-<h3>Welche Daten wir verarbeiten und wozu</h3>
-<ul>
-  <li><strong>Anfragen:</strong> Wenn Sie uns schreiben oder anrufen, verwenden wir Ihren Namen, Ihre Kontaktdaten und Ihre Angaben (Reisedaten, Anzahl der Gäste, Fragen), um Ihnen zu antworten und bei einer Buchung Ihren Aufenthalt vorzubereiten und durchzuführen. Rechtsgrundlage: vorvertragliche Maßnahmen und Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).</li>
-  <li><strong>Gästeregistrierung:</strong> Bei der Ankunft verpflichtet uns das spanische Recht (Königliches Dekret 933/2021), die Identitätsdaten jedes erwachsenen Gastes zu erfassen und über das System SES.Hospedajes an die Polizei zu übermitteln. Rechtsgrundlage: rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO).</li>
-  <li><strong>Buchhaltung und Steuern:</strong> Rechnungen und Zahlungsdaten, die wir aufbewahren müssen (Art. 6 Abs. 1 lit. c DSGVO).</li>
-  <li><strong>Betrieb der Website:</strong> Unser Hosting-Anbieter speichert kurzzeitig technische Daten wie Ihre IP-Adresse, um die Website auszuliefern und abzusichern (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO).</li>
-</ul>
-<p>Wir nutzen Ihre Daten nicht für Werbung, verkaufen sie nicht und treffen keine automatisierten Entscheidungen oder Profile.</p>
-<h3>Ihre Rechte</h3>
-<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht auf Widerspruch; schreiben Sie uns einfach an {email}. Außerdem können Sie sich bei der spanischen Datenschutzbehörde (<a href="https://www.aepd.es" rel="noopener">www.aepd.es</a>) beschweren.</p>` },
+<p>Wir nehmen den Schutz Ihrer personenbezogenen Daten ernst und verarbeiten sie gemäß der Datenschutz-Grundverordnung der EU (DSGVO).</p>` },
 
         { id: "cookies", h: "Cookies", html: `
 <p>Diese Website verwendet keine Cookies für Statistik, Werbung oder Tracking und lädt keine Tracker von Drittanbietern. Deshalb gibt es kein Cookie-Banner.</p>
