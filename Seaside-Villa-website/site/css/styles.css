@@ -2479,7 +2479,11 @@ html:has(dialog.ask[open]) { overflow: hidden; }
 .ask-form { margin-top: 22px; display: grid; gap: 16px; }
 .ask .field label { font-size: 15px; color: var(--ink); }
 .ask .field input, .ask .field textarea { width: 100%; font: 500 16px/1.5 var(--font-body); color: var(--ink); }
-.ask .field textarea { min-height: 132px; }
+.ask .field textarea { min-height: 104px; }
+.ask .field input { min-width: 0; }
+.ask-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ask [type="submit"]:disabled { opacity: .65; cursor: default; }
+.ask-options [data-ask-mail] { grid-column: 1 / -1; }
 .ask .field [aria-invalid="true"] { border-color: var(--danger); }
 .ask .form-error:empty { display: none; }
 .ask .form-error a { color: inherit; font-weight: 700; overflow-wrap: anywhere; }

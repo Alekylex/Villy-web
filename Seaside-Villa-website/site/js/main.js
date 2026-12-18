@@ -505,67 +505,102 @@
     I18N.onChange(set);
     if (typeof HTMLDialogElement !== "function") return;   // old browsers keep the plain mailto link
 
-    /* The click opens a small form (guests, nights, message). "Send" opens the guest's
-       own e-mail app with a finished message; nothing is sent from the server.
-       Guests without an e-mail app get Gmail and "copy message" right after. */
+    /* The click opens the enquiry form. "Send" posts it to poptavka.php on our own
+       hosting, which e-mails it to the owner. If that fails (or the page runs where
+       there is no PHP, e.g. a local preview), the guest gets the finished message
+       to send by e-mail instead, so no enquiry is lost. */
     const dlg = document.createElement("dialog");
     dlg.className = "ask";
     document.body.appendChild(dlg);
     let shownLang = null;                                  // a half-written request survives closing the window
+    const maxGuests = CFG.maxGuests || 10;
+    const minNights = CFG.minNights || 1;
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const plusDays = (value, n) => { const [y, m, d] = value.split("-").map(Number); return iso(new Date(y, m - 1, d + n)); };
+    const showDate = (value) => new Intl.DateTimeFormat(I18N.locale, { dateStyle: "long" }).format(new Date(value + "T12:00:00"));
 
     function render() {
       shownLang = I18N.lang;
+      const opt = `<span class="opt">${t("ask.optional")}</span>`;
       dlg.setAttribute("aria-label", t("cover.book"));
       dlg.innerHTML = `
         <button class="trip-close" type="button" aria-label="${t("trip.close")}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
         <h3 class="ask-title">${t("cover.book")}</h3>
         <form class="ask-form" novalidate>
+          <div class="field"><label for="ask-name">${t("ask.name")}</label>
+            <input id="ask-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+          <div class="field"><label for="ask-email">${t("ask.email")}</label>
+            <input id="ask-email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+          <div class="field-row">
+            <div class="field"><label for="ask-arrival">${t("ask.arrival")}</label>
+              <input id="ask-arrival" name="arrival" type="date" min="${iso(new Date())}" required></div>
+            <div class="field"><label for="ask-departure">${t("ask.departure")}</label>
+              <input id="ask-departure" name="departure" type="date" min="${plusDays(iso(new Date()), minNights)}" required></div>
+          </div>
           <div class="field-row">
             <div class="field"><label for="ask-guests">${t("ask.guests")}</label>
-              <input id="ask-guests" name="guests" type="number" inputmode="numeric" min="1" max="${CFG.maxGuests || 10}" step="1" required></div>
-            <div class="field"><label for="ask-nights">${t("ask.nights")}</label>
-              <input id="ask-nights" name="nights" type="number" inputmode="numeric" min="1" max="365" step="1" required></div>
+              <input id="ask-guests" name="guests" type="number" inputmode="numeric" min="1" max="${maxGuests}" step="1" required></div>
+            <div class="field"><label for="ask-phone">${t("ask.phone")} ${opt}</label>
+              <input id="ask-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
           </div>
-          <div class="field"><label for="ask-message">${t("ask.message")}</label>
-            <textarea id="ask-message" name="message" rows="5" maxlength="1000" placeholder="${t("ask.placeholder")}" required></textarea></div>
+          <div class="field"><label for="ask-message">${t("ask.message")} ${opt}</label>
+            <textarea id="ask-message" name="message" rows="4" maxlength="1000" placeholder="${t("ask.placeholder")}"></textarea></div>
+          <div class="ask-trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
           <p class="form-error" role="alert"></p>
           <button class="btn btn-primary btn-block" type="submit">${t("ask.send")}</button>
           <div class="ask-after" role="status"></div>
         </form>`;
+      const { arrival, departure } = $("form", dlg).elements;
+      arrival.addEventListener("change", () => {           // departure follows the arrival and the minimum stay
+        if (!arrival.value) return;
+        departure.min = plusDays(arrival.value, minNights);
+        if (departure.value && departure.value < departure.min) departure.value = "";
+      });
     }
 
-    function send(form) {
-      const { guests, nights, message } = form.elements;
-      const error = $(".form-error", form);
-      const after = $(".ask-after", form);
-      const bad = [[guests, t("ask.guestsError", { n: CFG.maxGuests || 10 })], [nights, t("ask.nightsError")], [message, t("ask.messageError")]]
-        .find(([f]) => !f.checkValidity() || !f.value.trim());
-      [guests, nights, message].forEach((f) => f.setAttribute("aria-invalid", String(!!bad && f === bad[0])));
-      error.textContent = bad ? bad[1] : "";
-      after.innerHTML = "";
-      if (bad) { bad[0].focus(); return; }
+    async function post(form) {
+      const data = new URLSearchParams(new FormData(form));
+      data.set("villa", CFG.formVilla || "");
+      data.set("lang", I18N.lang);
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const res = await fetch(CFG.formEndpoint, { method: "POST", body: data, signal: stop.signal });
+        return res.ok && (await res.json()).ok === true;
+      } catch (err) {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
 
+    /* Sending failed: offer the same request as a ready-made e-mail. */
+    function offerEmail(form) {
+      const f = form.elements;
       const villa = (CFG.legal && CFG.legal.villaName) || "";
       const subject = t("inquiry.subject", { villa });
       const text = [
         `${t("ask.villa")}: ${villa}`,
-        `${t("ask.guests")}: ${guests.value}`,
-        `${t("ask.nights")}: ${nights.value}`,
+        `${t("ask.arrival")}: ${showDate(f.arrival.value)}`,
+        `${t("ask.departure")}: ${showDate(f.departure.value)}`,
+        `${t("ask.guests")}: ${f.guests.value}`,
         "",
-        `${t("ask.message")}:`,
-        message.value.trim()
+        `${t("ask.name")}: ${f.name.value.trim()}`,
+        `${t("ask.email")}: ${f.email.value.trim()}`,
+        ...(f.phone.value.trim() ? [`${t("ask.phone")}: ${f.phone.value.trim()}`] : []),
+        ...(f.message.value.trim() ? ["", `${t("ask.message")}:`, f.message.value.trim()] : [])
       ].join("\n");
       const enc = (s) => encodeURIComponent(s.replace(/\r?\n/g, "\r\n"));
-      const mailto = `mailto:${CFG.email || ""}?subject=${enc(subject)}&body=${enc(text)}`;
-      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(CFG.email || "")}&su=${enc(subject)}&body=${enc(text)}`;
-
+      const after = $(".ask-after", form);
       after.innerHTML = `
-        <p>${t("ask.after")}</p>
+        <p>${t("ask.failed")}</p>
         <div class="ask-options">
-          <a class="btn btn-ghost" target="_blank" rel="noopener noreferrer">${t("ask.gmail")}</a>
+          <a class="btn btn-ghost" data-ask-mail>${t("ask.mail")}</a>
+          <a class="btn btn-ghost" data-ask-gmail target="_blank" rel="noopener noreferrer">${t("ask.gmail")}</a>
           <button class="btn btn-ghost" type="button">${t("ask.copy")}</button>
         </div>`;
-      $("a", after).href = gmail;
+      $("[data-ask-mail]", after).href = `mailto:${CFG.email || ""}?subject=${enc(subject)}&body=${enc(text)}`;
+      $("[data-ask-gmail]", after).href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(CFG.email || "")}&su=${enc(subject)}&body=${enc(text)}`;
       const copyBtn = $("button", after);
       copyBtn.addEventListener("click", async () => {
         try {
@@ -574,7 +609,44 @@
         } catch (err) { copyBtn.textContent = CFG.email || ""; }   // copying blocked: at least show where to write
       });
       after.scrollIntoView({ block: "nearest" });
-      window.location.href = mailto;
+    }
+
+    async function send(form) {
+      const button = $("button[type=submit]", form);
+      if (button.disabled) return;                         // already on its way
+      const f = form.elements;
+      const error = $(".form-error", form);
+      const checks = [
+        [f.name, t("ask.nameError")], [f.email, t("ask.emailError")], [f.arrival, t("ask.arrivalError")],
+        [f.departure, t("ask.departureError", { n: minNights })], [f.guests, t("ask.guestsError", { n: maxGuests })]
+      ];
+      const bad = checks.find(([x]) => !x.checkValidity() || !x.value.trim());
+      checks.forEach(([x]) => x.setAttribute("aria-invalid", String(!!bad && x === bad[0])));
+      error.textContent = bad ? bad[1] : "";
+      $(".ask-after", form).innerHTML = "";
+      if (bad) { bad[0].focus(); return; }
+
+      button.disabled = true;
+      button.textContent = t("ask.sending");
+      const sent = await post(form);
+      if (!form.isConnected) return;                       // the window was redrawn in another language meanwhile
+      button.disabled = false;
+      button.textContent = t("ask.send");
+      if (!sent) { offerEmail(form); return; }
+
+      const done = document.createElement("div");
+      done.className = "form-success";
+      done.tabIndex = -1;
+      done.setAttribute("role", "status");
+      const title = document.createElement("h4");
+      const note = document.createElement("p");
+      title.textContent = t("ask.sentTitle");
+      note.textContent = t("ask.sentText", { email: f.email.value.trim() });
+      done.append(title, note);
+      form.replaceWith(done);
+      $(".ask-title", dlg).remove();
+      done.focus();
+      shownLang = null;                                    // next time a fresh form
     }
 
     document.addEventListener("click", (e) => {
@@ -583,7 +655,7 @@
       e.preventDefault();
       if (shownLang !== I18N.lang) render();
       if (!dlg.open) dlg.showModal();
-      $("#ask-guests", dlg).focus();
+      ($("#ask-name", dlg) || dlg).focus();
     });
     dlg.addEventListener("click", (e) => { if (e.target.closest(".trip-close")) dlg.close(); });
     dlg.addEventListener("submit", (e) => { e.preventDefault(); send(e.target); });

@@ -11,6 +11,12 @@ window.VILLA_CONFIG = {
   phone: "",                                      // TODO real phone (until then the page shows an example number)
   whatsapp: "",                                   // WhatsApp button removed from the page
 
+  /* ---- Enquiry form ------------------------------------------------------
+     The form is sent to poptavka.php, which e-mails it to the owner. The
+     receiving address is set at the top of that file. Needs hosting with PHP. */
+  formEndpoint: "poptavka.php",
+  formVilla: "horizont",                        // which villa the enquiry is for
+
   /* ---- Our other villa ---------------------------------------------------
      The address of the Seaside Villa website. This puts a button in the header
      that jumps straight there, and Seaside's site has the same button pointing
