@@ -129,12 +129,30 @@
       history.replaceState(null, "", location.pathname + location.search);
     }));
 
-    // the arrow at the bottom of the full-screen cover glides down to the site itself
+    // slow, soft glide; any scroll, touch or key from the visitor takes over at once
+    const glideTo = (y) => {
+      if (reduceMotion) { window.scrollTo({ top: y, behavior: "instant" }); return; }
+      const from = window.scrollY, t0 = performance.now(), duration = 1500;
+      const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+      const stops = ["wheel", "touchstart", "pointerdown", "keydown"];
+      let on = true;
+      const stop = () => { on = false; stops.forEach((n) => window.removeEventListener(n, stop)); };
+      stops.forEach((n) => window.addEventListener(n, stop, { passive: true }));
+      const step = (now) => {
+        if (!on) return;
+        const p = Math.min(1, Math.max(0, (now - t0) / duration));
+        window.scrollTo({ top: from + (y - from) * ease(p), behavior: "instant" });
+        if (p < 1) requestAnimationFrame(step); else stop();
+      };
+      requestAnimationFrame(step);
+    };
+
+    // "Discover the Villa" and the line at the bottom of the cover glide down to the site itself
     $$("[data-cover-scroll]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       const first = $(".hero") || $(".page");
       const y = first.getBoundingClientRect().top + window.scrollY - 64 - 24;   // slim bar + breathing room
-      window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+      glideTo(y);
     }));
 
     // the top bar stays pinned and turns into a slim frosted bar once the page moves
