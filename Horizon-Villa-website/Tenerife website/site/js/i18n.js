@@ -39,7 +39,7 @@ window.I18N = (function () {
       "hero.title": "Welcome to Horizont Villa",
       "hero.lead": "We are delighted you have found us. Our home lies just a few minutes’ walk from La Tejita beach, and for your stay it is yours alone, for you and the people you love. We hope you will feel truly at home here: days full of sunshine and adventure, quiet evenings on the balcony, and sunsets over the ocean you will remember long after.",
       "hero.sign": "We look forward to welcoming you. Your hosts",
-      "hero.cta": "Check availability", "cover.scroll": "Scroll", "cover.discover": "Discover the Villa", "cover.book": "Request dates",
+      "hero.cta": "Check availability", "cover.scroll": "Scroll", "cover.discover": "Explore the Villa", "cover.book": "Request dates",
       "cal.stay": "Stay", "cal.confirm": "Continue", "cal.priceNote": "Prices in EUR per night for the whole villa", "form.title": "Your details",
       "cover.f1": "220 m²", "cover.f2": "4 bedrooms",
       "cover.f3": "300 m to the beach", "cover.f4": "3 pools in the complex", "hero.explore": "Explore the villa",

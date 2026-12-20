@@ -39,7 +39,7 @@ window.I18N = (function () {
       "hero.title": "Welcome to Seaside Villa",
       "hero.lead": "We are delighted you have found us. Our house sits just a short walk from La Tejita beach, and for your whole stay it is yours alone, for you and the people you love. We hope you will feel truly at home here: mornings on the terrace, afternoons by the sea, and evenings on the roof terrace watching the sun sink into the ocean.",
       "hero.sign": "We look forward to welcoming you. Your hosts",
-      "hero.cta": "Check availability", "cover.scroll": "Scroll", "cover.discover": "Discover the Villa", "cover.book": "Request dates",
+      "hero.cta": "Check availability", "cover.scroll": "Scroll", "cover.discover": "Explore the Villa", "cover.book": "Request dates",
       "cal.stay": "Stay", "cal.confirm": "Continue", "cal.priceNote": "Prices in EUR per night for the whole house", "form.title": "Your details",
       "cover.f1": "150 m²", "cover.f2": "2 bedrooms",
       "cover.f3": "250 m to the beach", "cover.f4": "3 pools", "hero.explore": "Explore the house",
